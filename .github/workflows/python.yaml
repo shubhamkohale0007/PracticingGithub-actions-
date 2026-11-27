@@ -3,7 +3,7 @@ name: Auto linter
 on:
     push:
         paths:
-          - '**/*.py'
+          - '*.py'
 jobs:
     code:
       runs-on: ubuntu-latest
