@@ -8,6 +8,21 @@ jobs:
         steps:
             - name: Check out code
               uses: actions/checkout@v4
+            - name: python setup
+              uses: actions/setup-python@v4
+              with:
+                python-version: 3.13
+            - name: install linter
+              run: pip install ruff
+            - name: run linter
+              run: ruff check .
+
+    build-push:
+        needs: code
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out code
+              uses: actions/checkout@v4
             - name: Docker setup [login]
               uses: docker/login-action@v4
               with:
