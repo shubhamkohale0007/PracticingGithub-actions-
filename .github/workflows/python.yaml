@@ -2,7 +2,8 @@ name: Auto linter
 
 on:
     push:
-        paths: "*.py"
+        paths: 
+            "**/*.py"
 jobs:
     code:
       runs-on: ubuntu-latest
@@ -12,3 +13,6 @@ jobs:
         - name: install linter
           run: |
             pip install ruff
+        - name: run linter
+          run: |
+            ruff .
